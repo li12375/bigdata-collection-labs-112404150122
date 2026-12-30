@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Playwright 页面交互测试表单</title>
+<style>
+  body { font-family: "Microsoft YaHei", sans-serif; margin: 40px; background: #f5f7fa; }
+  h2 { color: #1f3b73; }
+  form { background: #fff; padding: 24px 30px; border-radius: 8px; max-width: 540px;
+         box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  label { display: block; margin: 14px 0; font-size: 15px; }
+  input[type="text"], select { width: 260px; padding: 6px 8px; margin-left: 10px; }
+  button { background: #2d6cdf; color: #fff; border: 0; padding: 9px 28px;
+           border-radius: 4px; font-size: 15px; cursor: pointer; }
+  button:hover { background: #1f56b8; }
+  #result { font-size: 16px; color: #15803d; font-weight: bold; margin-top: 20px; }
+</style>
+</head>
+<body>
+<h2>Playwright 页面交互测试表单</h2>
+<form id="user-form">
+  <label>用户名：<input type="text" id="username" placeholder="请输入用户名"></label>
+  <label>城　市：
+    <select id="city">
+      <option value="beijing">北京</option>
+      <option value="shanghai">上海</option>
+      <option value="guangzhou">广州</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="agreement"> 我已阅读并同意协议</label>
+  <button type="submit" id="submit">提交</button>
+</form>
+<p id="result"></p>
+<script>
+document.getElementById("user-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = document.getElementById("username").value;
+  var city = document.getElementById("city").value;
+  var ok = document.getElementById("agreement").checked;
+  document.getElementById("result").innerText =
+    "提交成功：用户名=" + name + "，城市=" + city + "，同意协议=" + ok;
+});
+</script>
+</body>
+</html>
